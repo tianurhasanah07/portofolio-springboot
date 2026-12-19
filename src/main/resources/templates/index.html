@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${'Portofolio - ' + profile.nama}">Portofolio Pribadi</title>
+  <style>
+        :root {
+            --bg: #fff5f7;
+            --card: #ffffff;
+            --soft-surface: #fdf2f8;
+            --soft-hover: #fce7f3;
+            --text: #3b1c26;
+            --muted: #7c4d5d;
+            --accent: #ec4899;
+            --accent-hover: #db2777;
+            --border: #fbcfe8;
+            --success: #16a34a;
+            --error: #e11d48;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+
+        header.hero {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 24px rgba(236, 72, 153, 0.06);
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            background: var(--soft-surface);
+        }
+
+        .hero-info h1 {
+            font-size: 1.75rem;
+            margin-bottom: 0.25rem;
+            color: var(--text);
+        }
+
+        .meta {
+            color: var(--accent-hover);
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-info p {
+            color: var(--muted);
+            max-width: 600px;
+        }
+
+        section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 8px 24px rgba(236, 72, 153, 0.05);
+        }
+
+        section h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--accent-hover);
+        }
+
+        .list-clean {
+            list-style: none;
+            display: grid;
+            gap: 0.6rem;
+        }
+
+        .list-clean li {
+            background: var(--soft-surface);
+            color: var(--text);
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .card-item {
+            background: var(--soft-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .card-item h3 {
+            color: var(--text);
+        }
+
+        .badge-level {
+            align-self: flex-start;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            background: #fce7f3;
+            border: 1px solid #f9a8d4;
+            color: #be185d;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: auto;
+            padding-top: 0.5rem;
+        }
+
+        .tag {
+            font-size: 0.78rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            color: var(--muted);
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-links a {
+            color: var(--accent-hover);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-links a:hover {
+            text-decoration: underline;
+        }
+
+        form {
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 0.35rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.65rem 0.8rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--soft-surface);
+            color: var(--text);
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--card);
+        }
+
+        button {
+            width: fit-content;
+            padding: 0.7rem 1.4rem;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #ffffff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: var(--accent-hover);
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            color: #166534;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .field-error {
+            color: var(--error);
+            font-size: 0.82rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Profil -->
+    <header class="hero">
+        <img class="avatar" th:src="@{${profile.foto}}" alt="Foto Profil"
+            onerror="this.style.display='none'">
+        <div class="hero-info">
+            <h1 th:text="${profile.nama}">Nama Mahasiswa</h1>
+            <div class="meta">
+                <span>NIM: <strong th:text="${profile.nim}">000000000</strong></span> &bull;
+                <span th:text="${profile.programStudi}">Program Studi</span>
+            </div>
+            <p th:text="${profile.deskripsiSingkat}">Deskripsi singkat profil.</p>
+        </div>
+    </header>
+
+    <!-- Pendidikan -->
+    <section id="education">
+        <h2>Riwayat Pendidikan</h2>
+        <ul class="list-clean">
+            <li th:each="edu : ${profile.pendidikan}" th:text="${edu}">Riwayat Pendidikan</li>
+        </ul>
+    </section>
+
+    <!-- Keahlian -->
+    <section id="skills">
+        <h2>Keahlian</h2>
+        <div class="grid-cards">
+            <div class="card-item" th:each="skill : ${skills}">
+                <strong th:text="${skill.nama}">Nama Keahlian</strong>
+                <span class="badge-level" th:text="${skill.tingkat}">Tingkat</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyek -->
+    <section id="projects">
+        <h2>Proyek</h2>
+        <div class="grid-cards">
+            <div class="card-item" th:each="project : ${projects}">
+                <h3 th:text="${project.judul}">Judul Proyek</h3>
+                <p style="color: var(--muted); font-size: 0.92rem;" th:text="${project.deskripsi}">Deskripsi proyek</p>
+                <div class="tech-tags" th:if="${project.teknologi != null}">
+                    <span class="tag" th:each="tech : ${project.teknologi}" th:text="${tech}">Teknologi</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="contact">
+        <h2>Kontak</h2>
+        <div class="contact-links">
+            <span>Email: <a th:href="${'mailto:' + profile.email}" th:text="${profile.email}">email@example.com</a></span>
+            <span>GitHub: <a th:href="${profile.github}" target="_blank" rel="noopener noreferrer" th:text="${profile.github}">https://github.com</a></span>
+        </div>
+
+        <div class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+        <form th:action="@{/contact}" th:object="${contactMessage}" method="post">
+            <div class="form-group">
+                <label for="nama">Nama</label>
+                <input id="nama" type="text" th:field="*{nama}" placeholder="Nama lengkap">
+                <span class="field-error" th:if="${#fields.hasErrors('nama')}" th:errors="*{nama}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="email" th:field="*{email}" placeholder="nama@email.com">
+                <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="pesan">Pesan</label>
+                <textarea id="pesan" rows="4" th:field="*{pesan}" placeholder="Tulis pesan kamu di sini..."></textarea>
+                <span class="field-error" th:if="${#fields.hasErrors('pesan')}" th:errors="*{pesan}"></span>
+            </div>
+
+            <button type="submit">Kirim Pesan</button>
+        </form>
+    </section>
+</div>
+</body>
+</html>
